@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <title>Admin Dashboard — Zox Studio</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">Z</span><span>ZOX <i>STUDIO</i></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="side-link active" data-view="overview"><span>▦</span> Overview</button>
+      <button class="side-link" data-view="projects"><span>◇</span> Mod Library</button>
+      <button class="side-link" data-view="updates"><span>↗</span> Changelog</button>
+      <div class="side-bottom">
+        <div class="side-label">WEBSITE</div>
+        <a class="side-link" href="index.html"><span>↖</span> Lihat website</a>
+        <div class="profile"><div class="avatar">Z</div><div><b>Studio Admin</b><small>Local workspace</small></div><span class="online"></span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+        <div><div class="crumb">ZOX STUDIO <span>/</span> <b id="crumbName">OVERVIEW</b></div><div class="page-title" id="pageTitle">Dashboard overview</div></div>
+        <div class="top-actions"><span class="local-tag"><span></span> LOCAL MODE</span><button class="outline-btn" id="exportBtn">↓ <span>Backup data</span></button></div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="welcome"><div><div class="eyebrow">CONTROL CENTER / 01</div><h1>Welcome to your<br><span>workspace.</span></h1><p>Kelola proyek dan catatan rilis Zox Studio dari satu tempat.</p></div><div class="welcome-mark">Z<span>.</span></div></div>
+        <div class="stats">
+          <article class="stat"><div class="stat-label">TOTAL PROJECTS <span>◇</span></div><strong id="statTotal">0</strong><small>Semua platform</small></article>
+          <article class="stat"><div class="stat-label">JAVA EDITION <span>J</span></div><strong id="statJava">0</strong><small>Proyek Java</small></article>
+          <article class="stat"><div class="stat-label">BEDROCK EDITION <span>B</span></div><strong id="statBedrock">0</strong><small>Proyek Bedrock</small></article>
+          <article class="stat"><div class="stat-label">RELEASED <span>✓</span></div><strong id="statReleased">0</strong><small>Siap diunduh</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-head"><div><div class="eyebrow">YOUR PROJECTS</div><h2>Recent projects</h2></div><button class="text-btn" data-go="projects">View all →</button></div><div id="recentProjects" class="recent-list"></div></article>
+          <article class="panel quick-panel"><div class="eyebrow">QUICK ACTIONS</div><h2>What’s next?</h2><button class="quick-action" id="quickAdd"><span class="quick-icon">＋</span><span><b>Add new project</b><small>Daftarkan mod atau add-on baru</small></span><span>→</span></button><button class="quick-action" id="quickUpdate"><span class="quick-icon">↗</span><span><b>Write a changelog</b><small>Catat perubahan versi terbaru</small></span><span>→</span></button><div class="notice"><b>Local workspace</b><p>Data tersimpan di browser perangkat ini. Belum dipublikasikan ke website online.</p></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-projects">
+        <div class="section-top"><div><div class="eyebrow">PROJECT DIRECTORY / 02</div><h1>Mod Library<span>.</span></h1><p>Daftarkan dan atur proyek Java Edition maupun Bedrock Edition.</p></div><button class="primary-btn" id="addProjectBtn">＋ Add project</button></div>
+        <div class="toolbar"><div class="filters"><button class="filter active" data-pfilter="all">All projects</button><button class="filter" data-pfilter="java">Java</button><button class="filter" data-pfilter="bedrock">Bedrock</button></div><input id="projectSearch" type="search" placeholder="Cari proyek..."></div>
+        <div class="table-wrap"><table><thead><tr><th>PROJECT</th><th>PLATFORM</th><th>VERSION</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="projectRows"></tbody></table><div class="empty-state" id="projectEmpty" hidden>Belum ada proyek yang cocok. Tambahkan proyek pertamamu.</div></div>
+      </section>
+
+      <section class="view" id="view-updates">
+        <div class="section-top"><div><div class="eyebrow">RELEASE NOTES / 03</div><h1>Changelog<span>.</span></h1><p>Dokumentasikan fitur baru, perubahan, dan perbaikan bug.</p></div><button class="primary-btn" id="addUpdateBtn">＋ New update</button></div>
+        <div class="update-list" id="updateList"></div>
+      </section>
+      <section class="release-monitor" style="margin:0 0 28px">
+        <div class="section-top"><div><div class="eyebrow">GITHUB INTEGRATION</div><h1 style="font-size:24px">Release monitor<span>.</span></h1><p>Rilis publik yang terdeteksi dari repository GitHub.</p></div><button class="outline-btn" data-refresh-releases>↻ Refresh</button></div>
+        <div id="adminReleaseFeed" class="release-feed"><div class="release-empty">Memuat rilis...</div></div>
+        <p class="release-updated" data-release-updated></p>
+      </section>
+      <footer class="footer">ZOX STUDIO ADMIN <span>WEBSITE BUILD 0.2 · LOCAL MODE</span></footer>
+    </main>
+  </div>
+
+  <dialog id="projectDialog">
+    <form id="projectForm" class="dialog-form">
+      <div class="dialog-head"><div><div class="eyebrow">PROJECT SETTINGS</div><h2 id="projectDialogTitle">Add project</h2></div><button type="button" class="close-btn" data-close="projectDialog">×</button></div>
+      <input type="hidden" id="projectId">
+      <label>Nama proyek<input id="projectName" required maxlength="60" placeholder="Contoh: Zox Audio"></label>
+      <label>Platform<select id="projectPlatform"><option value="java">Java Edition</option><option value="bedrock">Bedrock Edition</option></select></label>
+      <label>Loader / tipe<input id="projectType" maxlength="50" placeholder="Contoh: Fabric, Add-on"></label>
+      <div class="two-fields"><label>Versi<input id="projectVersion" maxlength="25" placeholder="Contoh: 1.0.0"></label><label>Status<select id="projectStatus"><option value="development">Development</option><option value="released">Released</option><option value="coming-soon">Coming Soon</option></select></label></div>
+      <label>Deskripsi<textarea id="projectDescription" rows="3" maxlength="180" placeholder="Jelaskan fungsi proyek..."></textarea></label>
+      <label>Link download (opsional)<input id="projectDownload" type="url" placeholder="https://..."></label>
+      <div class="dialog-actions"><button type="button" class="outline-btn" data-close="projectDialog">Cancel</button><button class="primary-btn" type="submit">Save project</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="updateDialog">
+    <form id="updateForm" class="dialog-form">
+      <div class="dialog-head"><div><div class="eyebrow">RELEASE NOTES</div><h2>New changelog</h2></div><button type="button" class="close-btn" data-close="updateDialog">×</button></div>
+      <label>Proyek<select id="updateProject" required></select></label>
+      <label>Versi rilis<input id="updateVersion" required maxlength="25" placeholder="Contoh: 1.0.1"></label>
+      <label>Judul update<input id="updateTitle" required maxlength="80" placeholder="Contoh: Audio stability improvements"></label>
+      <label>Detail perubahan<textarea id="updateNotes" required rows="5" placeholder="Tulis satu perubahan per baris..."></textarea></label>
+      <div class="dialog-actions"><button type="button" class="outline-btn" data-close="updateDialog">Cancel</button><button class="primary-btn" type="submit">Save update</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="admin.js"></script>
+<script src="config.js"></script><script src="releases.js"></script></body>
+</html>

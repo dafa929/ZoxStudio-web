@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="Zox Studio — pusat informasi, update, dan unduhan mod Minecraft Java dan Bedrock.">
+  <title>Zox Studio — Mods & Add-ons</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Zox Studio home">
+      <span class="brand-mark">Z</span><span>ZOX<span class="brand-light"> STUDIO</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="#home" class="active">Home</a>
+      <a href="#library">Mod Library</a>
+      <a href="#updates">Updates</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="header-link" href="#library">Explore mods <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> INDEPENDENT MINECRAFT DEVELOPMENT</div>
+        <h1>MAKE YOUR<br><span>GAME DIFFERENT.</span></h1>
+        <p class="hero-text">Temukan proyek, mod, dan add-on Minecraft dari Zox Studio. Satu tempat untuk update Java Edition dan Bedrock Edition.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#library">Jelajahi mod <span>→</span></a>
+          <a class="button button-quiet" href="#updates">Lihat update</a>
+        </div>
+        <div class="hero-meta"><span class="meta-dot"></span> Website resmi Zox Studio <span class="meta-divider">/</span> Versi website 0.1</div>
+      </div>
+      <div class="hero-art" aria-label="Ilustrasi abstrak Zox Studio">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="hero-cube"><span>Z</span></div>
+        <div class="float-card card-java"><span class="mini-icon java-icon">J</span><span><b>JAVA EDITION</b><small>Mods & tools</small></span></div>
+        <div class="float-card card-bedrock"><span class="mini-icon bedrock-icon">B</span><span><b>BEDROCK EDITION</b><small>Add-ons & packs</small></span></div>
+        <div class="art-caption">CREATIVITY<br>WITHOUT LIMITS</div>
+      </div>
+    </section>
+
+    <section class="platforms section-wrap" aria-label="Platform">
+      <div class="section-kicker">BUILT FOR YOUR EDITION</div>
+      <div class="platform-grid">
+        <article class="platform-card java-card">
+          <div class="platform-top"><span class="platform-symbol">J</span><span class="platform-tag">01 / PLATFORM</span></div>
+          <h2>Java Edition</h2>
+          <p>Modifikasi, tools, dan eksperimen untuk Minecraft Java Edition.</p>
+          <a href="#library" class="text-link">Lihat proyek Java <span>↗</span></a>
+        </article>
+        <article class="platform-card bedrock-card">
+          <div class="platform-top"><span class="platform-symbol">B</span><span class="platform-tag">02 / PLATFORM</span></div>
+          <h2>Bedrock Edition</h2>
+          <p>Add-on, resource pack, dan pengalaman baru untuk Minecraft Bedrock.</p>
+          <a href="#library" class="text-link">Lihat proyek Bedrock <span>↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="library section-wrap" id="library">
+      <div class="section-heading">
+        <div><div class="section-kicker">THE COLLECTION</div><h2>Mod Library<span class="accent">.</span></h2></div>
+        <span class="section-note">PROJECT DIRECTORY / 2026</span>
+      </div>
+      <div class="filter-row" role="group" aria-label="Filter platform">
+        <button class="filter active" data-filter="all">Semua proyek</button>
+        <button class="filter" data-filter="java">Java</button>
+        <button class="filter" data-filter="bedrock">Bedrock</button>
+      </div>
+      <div class="mod-grid" id="modGrid">
+        <article class="mod-card" data-platform="java">
+          <div class="mod-visual visual-zox"><span class="visual-mark">Z</span><span class="visual-label">IN DEVELOPMENT</span></div>
+          <div class="mod-info"><div class="mod-type">JAVA EDITION <span>•</span> FABRIC</div><h3>Zox Studio</h3><p>Proyek mod dan audio tools untuk Minecraft Java.</p><div class="mod-footer"><span class="status status-dev">Dalam pengembangan</span><span class="version">Belum rilis</span></div></div>
+        </article>
+        <article class="mod-card" data-platform="bedrock">
+          <div class="mod-visual visual-bedrock"><span class="visual-mark">B</span><span class="visual-label">COMING SOON</span></div>
+          <div class="mod-info"><div class="mod-type">BEDROCK EDITION <span>•</span> ADD-ON</div><h3>Proyek Bedrock</h3><p>Ruang untuk add-on dan resource pack mendatang.</p><div class="mod-footer"><span class="status status-soon">Segera hadir</span><span class="version">Belum tersedia</span></div></div>
+        </article>
+      </div>
+      <p class="library-footnote">Daftar ini masih tahap awal. Informasi versi dan tautan unduhan akan ditambahkan setelah proyek siap dirilis.</p>
+    </section>
+
+    <section class="updates section-wrap" id="updates">
+      <div class="section-heading">
+        <div><div class="section-kicker">WHAT'S NEW</div><h2>Latest Updates<span class="accent">.</span></h2></div>
+        <span class="section-note">CHANGELOG</span>
+      </div>
+      <div class="update-empty"><div class="empty-icon">↗</div><div><h3>Belum ada update publik</h3><p>Update mod, catatan rilis, dan perbaikan akan muncul di sini ketika sudah dipublikasikan.</p></div><span class="empty-badge">AWAITING FIRST RELEASE</span></div>
+    </section>
+
+    <section class="updates section-wrap" id="updates">
+      <div class="section-heading"><div><div class="section-kicker">WHAT'S NEW</div><h2>Latest Updates<span class="accent">.</span></h2></div><button class="filter" data-refresh-releases>Refresh</button></div>
+      <div id="publicReleases" class="release-feed"><div class="release-empty">Menghubungkan ke GitHub Releases...</div></div>
+      <p class="release-updated" data-release-updated></p>
+    </section>
+
+    <section class="about section-wrap" id="about">
+      <div class="about-mark">Z.</div><div class="about-copy"><div class="section-kicker">ABOUT THE PROJECT</div><h2>Small studio.<br><span>Big ideas.</span></h2><p>Zox Studio adalah ruang pengembangan proyek Minecraft. Website ini menjadi pusat informasi untuk mod Java Edition dan add-on Bedrock Edition.</p></div>
+      <div class="about-side"><span>01</span><p>Explore projects<br>Follow development<br>Get future releases</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="#home"><span class="brand-mark">Z</span><span>ZOX<span class="brand-light"> STUDIO</span></span></a>
+    <p>Unofficial independent project hub. Not affiliated with Mojang or Microsoft.</p>
+    <span class="copyright">© 2026 Zox Studio</span>
+  </footer>
+  <script src="script.js"></script>
+<script src="config.js"></script><script src="releases.js"></script></body>
+</html>

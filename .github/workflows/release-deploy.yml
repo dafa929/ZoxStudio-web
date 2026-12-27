@@ -1,0 +1,17 @@
+name: Notify Cloudflare Pages on release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Pages deploy hook (optional)
+        if: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK != '' }}
+        run: |
+          curl --fail --silent --show-error -X POST "$CLOUDFLARE_DEPLOY_HOOK"
+        env:
+          CLOUDFLARE_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
